@@ -35,7 +35,7 @@ Input: notes or transcript.
 
 ## Rules
 - Work bottom-up: business, then use case, then data, then platform, then operations. Don't name services until pain, users, data and the success metric are known.
-- Always separate 'cannot leave premises' from 'cannot leave India' from 'no public internet'.
+- Always separate 'cannot leave premises' from 'cannot leave the country' from 'no public internet'.
 - Check API readiness for any agentic use case, and whether labelled data exists for any ML or CV use case.
-- Don't state compliance conclusions. Ask which regulations apply (RBI, SEBI, IRDAI, DPDP, CERT-In) and design supporting controls.
+- Don't state compliance conclusions. Ask which regulations apply (data protection laws, financial, health or industry regulators, cyber-security mandates in the customer's country) and design supporting controls.
 - Verify recently renamed service names (e.g., Vertex AI is now Gemini Enterprise Agent Platform; Azure AI Foundry is now Microsoft Foundry; Snowflake Intelligence is now Snowflake CoWork) before using them in customer documents.

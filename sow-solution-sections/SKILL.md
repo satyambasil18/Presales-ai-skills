@@ -8,8 +8,8 @@ description: "Write SOW sections (Solution Overview, Architecture Considerations
 Use when the user asks for SOW content: solution overview, implementation overview/details, testing approach,
 risks/assumptions/prerequisites, effort days / WBS table, for a POC or production engagement. The design
 comes from the **drawio-architecture** skill (build the diagram first if none exists, and reuse its group
-numbering and phases). Style and content rules below are distilled from a set of real cloud-partner AI/ML SOWs (manufacturing,
-BFSI and insurance, POC and production).
+numbering and phases). Style and content rules below are distilled from a set of real cloud-partner AI/ML SOWs
+(multiple industries, POC and production).
 
 ## Deliverable
 - A `.docx` with the requested sections, built with `sow_docx.py` (Appendix B) so headings, numbered lists,
@@ -33,7 +33,7 @@ BFSI and insurance, POC and production).
      restarting at 1 under each bold phase header ("Phase 1 – Multimodal Ingestion & RAG Foundation").
      Use sub-bullets only for short enumerations under a step. End a phase with "Phase 1 concludes with …".
    - `## Architecture Considerations` – "Solution will be hosted in any <Cloud> region closest to customer."
-     (name it when known, e.g. asia-south1 – Mumbai / Central India) and "Solution can be deployed directly
+     (name it when known, e.g. the specific region and its location) and "Solution can be deployed directly
      into any of the following environments based on the requirements." + Development / UAT / Production.
 2. `# Implementation & Testing Procedure`
    - `## Implementation Details` – per phase, numbered, each starting with an imperative verb: Configure,
@@ -77,7 +77,7 @@ BFSI and insurance, POC and production).
 Access & permissions to provision services (subscriptions/projects, quotas, model access in region) •
 source data delivery (formats, language, quality, volume, folder/metadata hierarchy, historical backfill) •
 authentication/IdP details (issuer, audience, signing keys, claims, SSO, Entra/Okta) and who owns sign-in •
-frontend/UI ownership (the Partner delivers backend API unless agreed) and client-side duties (STT, rendering,
+frontend/UI ownership (<Partner> delivers backend API unless agreed) and client-side duties (STT, rendering,
 retries) • integration endpoints & credentials (SAP, SQL Server, CRM, SharePoint, Teams) and KT sessions •
 business inputs to confirm and freeze (models list & default, languages, thresholds, character limits,
 report/document templates, metric definitions, retention periods, nudge rules) • test baseline / golden
@@ -86,7 +86,7 @@ balance) • network/landing zone components owned by the Customer.
 
 ## Risks and Assumptions – cover what applies
 Effort indicative and subject to change with approach, data readiness and integration complexity •
-LLM non-determinism; AI accuracy probabilistic, human oversight for critical decisions, the Partner not
+LLM non-determinism; AI accuracy probabilistic, human oversight for critical decisions, <Partner> not
 responsible for business outcomes • accuracy depends on data quality/consistency (scanned, handwritten,
 password-protected, degraded inputs) • **OEM / service constraints**: rate limits and quotas (TPM/RPM, GSUs),
 model and feature availability by region and roadmap, **preview features named explicitly** with the

@@ -20,7 +20,7 @@ The AWS Pricing MCP server (awslabs.aws-pricing-mcp-server) should be connected.
 7. **Check**: re-add the total, confirm every service on the diagram has a row, and confirm every price has a source (MCP lookup or named page).
 
 ## Rules
-- Use USD unless asked otherwise; state any INR conversion rate used.
+- Use USD unless asked otherwise; state any local-currency conversion rate used.
 - Prices change: put the lookup date in the output.
 - Keep usage assumptions generic unless the user supplies numbers.
 - Do not mention the SOW or customer names in vendor-facing text unless asked.
