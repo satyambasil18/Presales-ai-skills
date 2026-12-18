@@ -30,7 +30,6 @@ Worked example - "design a RAG chatbot": primary `rag-architect` (chunking, embe
 ### A. Presales customer work (highest priority)
 | Trigger | Route |
 |---|---|
-| "AI workshop deck", discovery workshop deck | `ai-workshop-deck` (13 slides) |
 | "deck of relevant use cases for <account>", customer deck, similar-industry use cases, case studies for an account | `ai-usecase-customer-deck` (5-6 slides) |
 | Architecture / draw.io / AWS-Azure-GCP-Databricks-Snowflake diagram | `drawio-architecture` (always include Solution Overview; one architecture per phase if phases requested) |
 | SOW sections: solution overview, implementation, testing approach, prerequisites, risks and assumptions, effort-days/WBS | `sow-solution-sections` |
@@ -83,7 +82,7 @@ Deck rules to enforce after routing: use cases only from your case-study tracker
 ## Step 3 - Chains for multi-part requests
 Run skills in this order and pass outputs forward:
 - **New opportunity to proposal**: `rfp-discovery-planning` -> `grill-me` -> `solution-architect` (or cloud-specific) -> `drawio-architecture` -> `sow-solution-sections` -> `partner-sow-review*` -> `docx`/Docs.
-- **Account pursuit**: tracker pull (Drive/Sheets connectors) -> `ai-usecase-customer-deck`; if a workshop is requested, then `ai-workshop-deck`.
+- **Account pursuit**: tracker pull (Drive/Sheets connectors) -> `ai-usecase-customer-deck`.
 - **RAG / LLM chatbot or agent**: (`grill-me` if vague) -> `rag-architect` -> cloud architect for the named cloud (`aws-solution-architect` / `cloud-solution-architect` / `solution-architect`) -> `drawio-architecture` -> optionally `mlops-engineer` (production) and `sow-solution-sections` (customer POC/SOW).
 - **Architecture + SOW**: `drawio-architecture` (diagram + Solution Overview) -> `sow-solution-sections` reusing the same services and phases.
 - **RFP response**: `rfp-responder` -> (`solution-architect` / `drawio-architecture`) -> `contract-and-proposal-writer`.
