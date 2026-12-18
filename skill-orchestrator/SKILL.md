@@ -30,12 +30,9 @@ Worked example - "design a RAG chatbot": primary `rag-architect` (chunking, embe
 ### A. Presales customer work (highest priority)
 | Trigger | Route |
 |---|---|
-| "deck of relevant use cases for <account>", customer deck, similar-industry use cases, case studies for an account | `ai-usecase-customer-deck` (5-6 slides) |
 | Architecture / draw.io / AWS-Azure-GCP-Databricks-Snowflake diagram | `drawio-architecture` (always include Solution Overview; one architecture per phase if phases requested) |
 | SOW sections: solution overview, implementation, testing approach, prerequisites, risks and assumptions, effort-days/WBS | `sow-solution-sections` |
 | Review a partner SOW / calculator estimate / funding check | `partner-sow-review` (AWS), `-gcp`, `-azure` by cloud named; ask or infer from the SOW if unstated |
-
-Deck rules to enforce after routing: use cases only from your case-study tracker; customer names only where reference permission exists; no "Prepared for <customer>" on slides; account-relevant icons; deliver native .pptx on your company template; render-check slides before sharing. Look up the tracker/template locations (memory or config) before building.
 
 ### B. Architecture and engineering (general format)
 | Trigger | Route |
@@ -82,7 +79,6 @@ Deck rules to enforce after routing: use cases only from your case-study tracker
 ## Step 3 - Chains for multi-part requests
 Run skills in this order and pass outputs forward:
 - **New opportunity to proposal**: `rfp-discovery-planning` -> `grill-me` -> `solution-architect` (or cloud-specific) -> `drawio-architecture` -> `sow-solution-sections` -> `partner-sow-review*` -> `docx`/Docs.
-- **Account pursuit**: tracker pull (Drive/Sheets connectors) -> `ai-usecase-customer-deck`.
 - **RAG / LLM chatbot or agent**: (`grill-me` if vague) -> `rag-architect` -> cloud architect for the named cloud (`aws-solution-architect` / `cloud-solution-architect` / `solution-architect`) -> `drawio-architecture` -> optionally `mlops-engineer` (production) and `sow-solution-sections` (customer POC/SOW).
 - **Architecture + SOW**: `drawio-architecture` (diagram + Solution Overview) -> `sow-solution-sections` reusing the same services and phases.
 - **RFP response**: `rfp-responder` -> (`solution-architect` / `drawio-architecture`) -> `contract-and-proposal-writer`.
@@ -95,7 +91,7 @@ Gather material first, load the format/build skill after; build long outputs in 
 2. Company-specific skill beats generic skill with the same deliverable.
 3. User-owned skill beats plugin skill beats built-in, unless the plugin is clearly the better fit.
 4. Connector first for the user's own data (Drive, Sheets, Docs); registry search only if none fits.
-5. Ambiguous AND expensive to redo (e.g. deck vs workshop deck, which cloud) -> ask one short AskUserQuestion; otherwise take the best guess, state it in one line, and proceed.
+5. Ambiguous AND expensive to redo (e.g. which cloud, POC vs production) -> ask one short AskUserQuestion; otherwise take the best guess, state it in one line, and proceed.
 6. If no skill clearly fits, do the task directly with core tools; never force a skill.
 
 ## Step 5 - Before finishing
